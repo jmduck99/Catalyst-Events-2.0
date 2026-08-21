@@ -1,0 +1,1163 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#080808" />
+  <meta name="description" content="Catalyst creates exceptional corporate galas, golf days, awards dinners and networking events." />
+  <title>Catalyst | Exceptional Corporate Events</title>
+
+  <!-- Elegant display serif + clean sans serif -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --black: #080808;
+      --black-2: #111111;
+      --cream: #f5f1e8;
+      --paper: #fbfaf7;
+      --white: #ffffff;
+      --ink: #171717;
+      --muted: #6f6a61;
+      --gold: #c99a50;
+      --gold-soft: #ddbb7c;
+      --line: rgba(201, 154, 80, .48);
+      --shadow: 0 20px 60px rgba(0,0,0,.16);
+      --radius: 2px;
+      --max: 1240px;
+      --serif: "Cormorant Garamond", Georgia, serif;
+      --sans: "Inter", Arial, sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: var(--paper);
+      font-family: var(--sans);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+    img { display: block; width: 100%; }
+    a { color: inherit; text-decoration: none; }
+    button, input, select, textarea { font: inherit; }
+    button, a { -webkit-tap-highlight-color: transparent; }
+
+    .container {
+      width: min(calc(100% - 48px), var(--max));
+      margin-inline: auto;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 14px;
+      margin: 0 0 14px;
+      color: var(--gold);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+    }
+    .eyebrow::after {
+      content: "";
+      width: 52px;
+      height: 1px;
+      background: var(--gold);
+      opacity: .9;
+    }
+
+    .section-title {
+      margin: 0;
+      font-family: var(--serif);
+      font-size: clamp(38px, 5vw, 62px);
+      line-height: .98;
+      font-weight: 600;
+      letter-spacing: -.02em;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 48px;
+      padding: 0 24px;
+      border: 1px solid transparent;
+      border-radius: var(--radius);
+      cursor: pointer;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: .11em;
+      text-transform: uppercase;
+      transition: transform .22s ease, background .22s ease, color .22s ease, border-color .22s ease;
+    }
+    .btn:hover { transform: translateY(-2px); }
+    .btn-gold { background: var(--gold); color: #fff; }
+    .btn-gold:hover { background: var(--gold-soft); color: #111; }
+    .btn-dark { background: #0b0b0b; color: #fff; border-color: #0b0b0b; }
+    .btn-dark:hover { background: var(--gold); border-color: var(--gold); }
+    .btn-outline { color: var(--gold-soft); border-color: var(--gold); background: transparent; }
+    .btn-outline:hover { background: var(--gold); color: #111; }
+
+    /* Header */
+    .site-header {
+      position: fixed;
+      inset: 0 0 auto;
+      z-index: 1000;
+      height: 82px;
+      color: white;
+      background: rgba(7, 7, 7, .92);
+      border-bottom: 1px solid rgba(255,255,255,.06);
+      backdrop-filter: blur(14px);
+    }
+    .nav-wrap {
+      height: 100%;
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      gap: 24px;
+    }
+    .brand {
+      justify-self: start;
+      font-family: var(--sans);
+      font-size: 27px;
+      font-weight: 400;
+      letter-spacing: .18em;
+      line-height: 1;
+    }
+    .desktop-nav { display: flex; align-items: center; gap: 30px; }
+    .desktop-nav a {
+      position: relative;
+      padding: 30px 0 27px;
+      color: rgba(255,255,255,.84);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      transition: color .2s ease;
+    }
+    .desktop-nav a:hover,
+    .desktop-nav a.active { color: white; }
+    .desktop-nav a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 100%;
+      bottom: 20px;
+      height: 1px;
+      background: var(--gold);
+      transition: right .2s ease;
+    }
+    .desktop-nav a:hover::after,
+    .desktop-nav a.active::after { right: 0; }
+    .nav-cta { justify-self: end; }
+    .menu-toggle {
+      display: none;
+      justify-self: end;
+      width: 44px;
+      height: 44px;
+      border: 0;
+      background: transparent;
+      cursor: pointer;
+      position: relative;
+    }
+    .menu-toggle span {
+      position: absolute;
+      left: 9px;
+      width: 26px;
+      height: 1px;
+      background: white;
+      transition: .25s ease;
+    }
+    .menu-toggle span:nth-child(1){ top: 14px; }
+    .menu-toggle span:nth-child(2){ top: 21px; }
+    .menu-toggle span:nth-child(3){ top: 28px; }
+    .menu-toggle.open span:nth-child(1){ transform: translateY(7px) rotate(45deg); }
+    .menu-toggle.open span:nth-child(2){ opacity: 0; }
+    .menu-toggle.open span:nth-child(3){ transform: translateY(-7px) rotate(-45deg); }
+
+    .mobile-panel {
+      display: none;
+      position: fixed;
+      top: 82px;
+      left: 0;
+      right: 0;
+      z-index: 999;
+      background: #0a0a0a;
+      border-top: 1px solid rgba(255,255,255,.06);
+      box-shadow: var(--shadow);
+    }
+    .mobile-panel.open { display: block; }
+    .mobile-panel a {
+      display: block;
+      padding: 17px 24px;
+      color: white;
+      border-bottom: 1px solid rgba(255,255,255,.07);
+      font-size: 12px;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+    }
+
+    /* Hero */
+    .hero {
+      min-height: 730px;
+      margin-top: 82px;
+      color: white;
+      background: var(--black);
+      position: relative;
+      display: grid;
+      align-items: stretch;
+      overflow: hidden;
+    }
+    .hero::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background: linear-gradient(90deg, rgba(4,4,4,.98) 0%, rgba(4,4,4,.9) 30%, rgba(4,4,4,.42) 56%, rgba(4,4,4,.13) 100%);
+    }
+    .hero-image {
+      position: absolute;
+      inset: 0 0 0 32%;
+      background:
+        linear-gradient(180deg, rgba(0,0,0,.05), rgba(0,0,0,.15)),
+        url("https://images.unsplash.com/photo-1780593116478-c46838f86523?auto=format&fit=crop&fm=jpg&q=82&w=2200") center / cover no-repeat;
+      filter: saturate(.82) contrast(1.03) brightness(.73);
+      transform: scale(1.015);
+    }
+    .hero-inner {
+      position: relative;
+      z-index: 2;
+      width: min(calc(100% - 48px), var(--max));
+      margin: auto;
+      padding: 92px 0 96px;
+    }
+    .hero-copy { max-width: 590px; }
+    .hero h1 {
+      margin: 0;
+      max-width: 570px;
+      font-family: var(--serif);
+      font-size: clamp(58px, 7vw, 92px);
+      line-height: .91;
+      font-weight: 600;
+      letter-spacing: -.025em;
+    }
+    .hero-rule { width: 56px; height: 2px; background: var(--gold); margin: 24px 0 22px; }
+    .hero-sub {
+      margin: 0 0 30px;
+      max-width: 510px;
+      color: rgba(255,255,255,.9);
+      font-size: 14px;
+      line-height: 1.75;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+    }
+    .hero-note {
+      margin-top: 36px;
+      display: flex;
+      gap: 28px;
+      color: rgba(255,255,255,.58);
+      font-size: 11px;
+      letter-spacing: .11em;
+      text-transform: uppercase;
+    }
+
+    /* About */
+    .about { padding: 90px 0 72px; background: var(--paper); }
+    .about-grid {
+      display: grid;
+      grid-template-columns: .9fr 1.25fr;
+      gap: 80px;
+      align-items: center;
+    }
+    .about-copy p {
+      margin: 24px 0 28px;
+      max-width: 480px;
+      color: #4c4a46;
+      font-size: 14px;
+      line-height: 1.8;
+    }
+    .about-image {
+      min-height: 390px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      background:
+        linear-gradient(90deg, rgba(0,0,0,.15), rgba(0,0,0,.02)),
+        url("https://images.unsplash.com/photo-1712314947761-a8d718bd8c32?auto=format&fit=crop&fm=jpg&q=80&w=1800") center / cover no-repeat;
+    }
+    .about-image::before {
+      content: "Building\A Stronger\A Partnerships";
+      white-space: pre;
+      display: inline-block;
+      margin: 28px;
+      padding: 18px 20px;
+      color: var(--gold-soft);
+      background: rgba(5,5,5,.78);
+      border-left: 2px solid var(--gold);
+      font-family: var(--serif);
+      font-size: 25px;
+      line-height: 1.05;
+    }
+
+    /* Services */
+    .services { padding: 26px 0 86px; background: var(--paper); }
+    .services-head { text-align: center; margin-bottom: 36px; }
+    .services-head .eyebrow { justify-content: center; }
+    .services-head .eyebrow::after { display: none; }
+    .services-head h2 {
+      margin: 0;
+      font-family: var(--serif);
+      font-size: clamp(38px, 4vw, 54px);
+      line-height: 1;
+      font-weight: 600;
+    }
+    .service-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      border-top: 1px solid #e0ddd6;
+      border-bottom: 1px solid #e0ddd6;
+    }
+    .service-card {
+      min-height: 250px;
+      padding: 32px 24px 28px;
+      text-align: center;
+      border-right: 1px solid #e0ddd6;
+      transition: background .22s ease, transform .22s ease;
+    }
+    .service-card:last-child { border-right: 0; }
+    .service-card:hover { background: #fff; transform: translateY(-3px); }
+    .service-icon {
+      width: 42px;
+      height: 42px;
+      margin: 0 auto 21px;
+      color: var(--gold);
+    }
+    .service-card h3 {
+      margin: 0 0 12px;
+      font-size: 11px;
+      line-height: 1.4;
+      font-weight: 700;
+      letter-spacing: .07em;
+      text-transform: uppercase;
+    }
+    .service-card p {
+      margin: 0;
+      color: #57534c;
+      font-size: 13px;
+      line-height: 1.65;
+    }
+
+    /* Portfolio */
+    .portfolio {
+      padding: 58px 0 62px;
+      color: white;
+      background: linear-gradient(180deg, #0a0a0a, #111);
+    }
+    .portfolio-head { text-align: center; margin-bottom: 28px; }
+    .portfolio-head .eyebrow { justify-content: center; }
+    .portfolio-head .eyebrow::after { display: none; }
+    .portfolio-head h2 {
+      margin: 0;
+      font-family: var(--serif);
+      font-size: clamp(38px, 4vw, 54px);
+      line-height: 1;
+      font-weight: 600;
+    }
+    .gallery {
+      display: grid;
+      grid-template-columns: 1.05fr 1.05fr 1fr 1.05fr 1.05fr;
+      gap: 10px;
+    }
+    .gallery-item {
+      position: relative;
+      height: 220px;
+      overflow: hidden;
+      cursor: zoom-in;
+      background: #222;
+      border: 0;
+      padding: 0;
+    }
+    .gallery-item img {
+      height: 100%;
+      object-fit: cover;
+      transition: transform .45s ease, filter .45s ease;
+    }
+    .gallery-item::after {
+      content: attr(data-label);
+      position: absolute;
+      left: 16px;
+      bottom: 13px;
+      padding: 7px 9px;
+      color: white;
+      background: rgba(0,0,0,.62);
+      border-left: 2px solid var(--gold);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: .11em;
+      text-transform: uppercase;
+      opacity: 0;
+      transform: translateY(6px);
+      transition: .25s ease;
+    }
+    .gallery-item:hover img { transform: scale(1.045); filter: brightness(.8); }
+    .gallery-item:hover::after { opacity: 1; transform: translateY(0); }
+    .portfolio-actions { display: flex; justify-content: center; margin-top: 24px; }
+
+    /* Impact strip */
+    .impact-strip { background: var(--cream); border-bottom: 1px solid #ded8cd; }
+    .impact-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      padding: 30px 0;
+    }
+    .impact-stat { text-align: center; border-right: 1px solid #d9d0c2; }
+    .impact-stat:last-child { border-right: 0; }
+    .impact-stat strong {
+      display: block;
+      color: #141414;
+      font-family: var(--serif);
+      font-size: 34px;
+      font-weight: 600;
+      line-height: 1;
+    }
+    .impact-stat span {
+      display: block;
+      margin-top: 7px;
+      color: #746c61;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: .13em;
+      text-transform: uppercase;
+    }
+
+    /* Testimonials */
+    .testimonials { padding: 66px 0 58px; background: #f7f4ee; }
+    .testimonial-shell {
+      position: relative;
+      max-width: 960px;
+      margin: 0 auto;
+      text-align: center;
+      min-height: 175px;
+    }
+    .quote-mark {
+      position: absolute;
+      left: 0;
+      top: -13px;
+      color: var(--gold);
+      font-family: Georgia, serif;
+      font-size: 88px;
+      line-height: 1;
+    }
+    .testimonial { display: none; padding: 0 64px; animation: fade .35s ease; }
+    .testimonial.active { display: block; }
+    @keyframes fade { from { opacity: .25; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+    .testimonial blockquote {
+      margin: 0 auto 16px;
+      max-width: 820px;
+      font-family: var(--serif);
+      font-size: clamp(22px, 3vw, 31px);
+      line-height: 1.25;
+      font-style: italic;
+      color: #302d29;
+    }
+    .testimonial cite {
+      color: var(--gold);
+      font-style: normal;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+    }
+    .slider-controls {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 12px;
+      margin-top: 28px;
+    }
+    .slider-btn {
+      width: 34px;
+      height: 34px;
+      border: 1px solid #cfc7ba;
+      background: transparent;
+      color: #4f4a43;
+      cursor: pointer;
+      transition: .2s ease;
+    }
+    .slider-btn:hover { border-color: var(--gold); color: var(--gold); }
+    .slider-dots { display: flex; gap: 7px; }
+    .dot {
+      width: 6px;
+      height: 6px;
+      padding: 0;
+      border: 0;
+      border-radius: 50%;
+      background: #c7beb0;
+      cursor: pointer;
+    }
+    .dot.active { background: var(--gold); }
+
+    /* Contact */
+    .contact {
+      padding: 88px 0;
+      background: #111;
+      color: white;
+    }
+    .contact-grid {
+      display: grid;
+      grid-template-columns: .85fr 1.15fr;
+      gap: 76px;
+      align-items: start;
+    }
+    .contact-copy .section-title { color: white; }
+    .contact-copy p {
+      max-width: 470px;
+      margin: 24px 0 0;
+      color: rgba(255,255,255,.68);
+      font-size: 14px;
+      line-height: 1.85;
+    }
+    .contact-bullets {
+      display: grid;
+      gap: 13px;
+      margin: 30px 0 0;
+      color: rgba(255,255,255,.82);
+      font-size: 13px;
+    }
+    .contact-bullets span::before { content: "—"; color: var(--gold); margin-right: 9px; }
+    .form-card {
+      background: #171717;
+      border: 1px solid rgba(255,255,255,.09);
+      padding: 32px;
+      box-shadow: 0 24px 70px rgba(0,0,0,.28);
+    }
+    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+    .field.full { grid-column: 1 / -1; }
+    .field label {
+      display: block;
+      margin-bottom: 7px;
+      color: rgba(255,255,255,.72);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: .09em;
+      text-transform: uppercase;
+    }
+    .field input,
+    .field select,
+    .field textarea {
+      width: 100%;
+      border: 1px solid rgba(255,255,255,.13);
+      border-radius: 0;
+      outline: none;
+      background: #0f0f0f;
+      color: white;
+      padding: 13px 14px;
+      transition: border-color .2s ease, box-shadow .2s ease;
+    }
+    .field textarea { min-height: 120px; resize: vertical; }
+    .field input:focus,
+    .field select:focus,
+    .field textarea:focus {
+      border-color: var(--gold);
+      box-shadow: 0 0 0 3px rgba(201,154,80,.12);
+    }
+    .field select option { background: #111; color: white; }
+    .form-actions { display: flex; align-items: center; gap: 14px; margin-top: 20px; }
+    .form-note { color: rgba(255,255,255,.5); font-size: 11px; }
+    .success-message {
+      display: none;
+      margin-top: 14px;
+      color: var(--gold-soft);
+      font-size: 12px;
+    }
+    .success-message.show { display: block; }
+
+    /* Footer */
+    .footer {
+      color: white;
+      background: #080808;
+      padding: 50px 0 25px;
+    }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.1fr .7fr .9fr .9fr;
+      gap: 54px;
+    }
+    .footer-brand {
+      font-size: 25px;
+      letter-spacing: .22em;
+      margin-bottom: 13px;
+    }
+    .footer p { color: rgba(255,255,255,.62); font-size: 12px; line-height: 1.7; }
+    .footer h4 {
+      margin: 0 0 16px;
+      font-size: 10px;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+    }
+    .footer-links { display: grid; gap: 7px; }
+    .footer-links a,
+    .footer-contact a {
+      color: rgba(255,255,255,.66);
+      font-size: 11px;
+      transition: color .2s ease;
+    }
+    .footer-links a:hover,
+    .footer-contact a:hover { color: var(--gold-soft); }
+    .footer-contact { display: grid; gap: 9px; }
+    .footer-contact .gold { color: var(--gold); }
+    .copyright {
+      margin-top: 38px;
+      padding-top: 20px;
+      border-top: 1px solid rgba(255,255,255,.09);
+      text-align: center;
+      color: rgba(255,255,255,.42);
+      font-size: 10px;
+    }
+
+    /* Lightbox */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 2000;
+      display: none;
+      place-items: center;
+      padding: 24px;
+      background: rgba(0,0,0,.92);
+    }
+    .lightbox.open { display: grid; }
+    .lightbox-inner { position: relative; width: min(1100px, 100%); }
+    .lightbox img {
+      max-height: 82vh;
+      object-fit: contain;
+      background: #111;
+    }
+    .lightbox-close {
+      position: absolute;
+      right: -4px;
+      top: -50px;
+      width: 40px;
+      height: 40px;
+      border: 1px solid rgba(255,255,255,.25);
+      background: rgba(0,0,0,.45);
+      color: white;
+      cursor: pointer;
+      font-size: 22px;
+    }
+    .lightbox-caption {
+      margin-top: 10px;
+      color: rgba(255,255,255,.72);
+      font-size: 11px;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      text-align: center;
+    }
+
+    /* Responsive */
+    @media (max-width: 1020px) {
+      .nav-wrap { grid-template-columns: 1fr auto; }
+      .desktop-nav, .nav-cta { display: none; }
+      .menu-toggle { display: block; }
+      .hero { min-height: 690px; }
+      .hero-image { left: 23%; }
+      .about-grid, .contact-grid { grid-template-columns: 1fr; gap: 42px; }
+      .about-image { min-height: 420px; }
+      .service-grid { grid-template-columns: repeat(2, 1fr); }
+      .service-card { border-bottom: 1px solid #e0ddd6; }
+      .service-card:nth-child(2n) { border-right: 0; }
+      .service-card:last-child { grid-column: 1 / -1; border-bottom: 0; }
+      .gallery { grid-template-columns: repeat(2, 1fr); }
+      .gallery-item:last-child { grid-column: 1 / -1; }
+      .footer-grid { grid-template-columns: 1fr 1fr; }
+    }
+
+    @media (max-width: 680px) {
+      .container, .hero-inner { width: min(calc(100% - 32px), var(--max)); }
+      .site-header { height: 72px; }
+      .mobile-panel { top: 72px; }
+      .brand { font-size: 22px; }
+      .hero { margin-top: 72px; min-height: 660px; }
+      .hero-image { inset: 0; opacity: .56; background-position: 62% center; }
+      .hero::after { background: linear-gradient(90deg, rgba(0,0,0,.91), rgba(0,0,0,.56)); }
+      .hero-inner { padding: 78px 0; }
+      .hero h1 { font-size: clamp(52px, 16vw, 75px); }
+      .hero-sub { font-size: 12px; letter-spacing: .11em; }
+      .hero-note { flex-direction: column; gap: 8px; }
+      .about, .contact { padding: 68px 0; }
+      .about-grid { gap: 34px; }
+      .about-image { min-height: 300px; }
+      .service-grid { grid-template-columns: 1fr; }
+      .service-card, .service-card:nth-child(2n), .service-card:last-child {
+        border-right: 0;
+        border-bottom: 1px solid #e0ddd6;
+        grid-column: auto;
+      }
+      .service-card:last-child { border-bottom: 0; }
+      .gallery { grid-template-columns: 1fr; }
+      .gallery-item, .gallery-item:last-child { height: 240px; grid-column: auto; }
+      .impact-grid { grid-template-columns: 1fr; gap: 18px; padding: 28px 0; }
+      .impact-stat { border-right: 0; border-bottom: 1px solid #d9d0c2; padding-bottom: 18px; }
+      .impact-stat:last-child { border-bottom: 0; padding-bottom: 0; }
+      .testimonial { padding: 0 12px; }
+      .quote-mark { display: none; }
+      .form-card { padding: 24px 18px; }
+      .form-grid { grid-template-columns: 1fr; }
+      .field.full { grid-column: auto; }
+      .form-actions { align-items: stretch; flex-direction: column; }
+      .footer-grid { grid-template-columns: 1fr; gap: 28px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+
+<body>
+  <header class="site-header" id="top">
+    <div class="container nav-wrap">
+      <a class="brand" href="#home" aria-label="Catalyst home">CATALYST</a>
+
+      <nav class="desktop-nav" aria-label="Primary navigation">
+        <a class="active" href="#home">Home</a>
+        <a href="#about">About us</a>
+        <a href="#services">Services</a>
+        <a href="#portfolio">Portfolio</a>
+        <a href="#testimonials">Testimonials</a>
+        <a href="#contact">Contact</a>
+      </nav>
+
+      <a class="btn btn-gold nav-cta" href="#contact">Enquire now</a>
+
+      <button class="menu-toggle" id="menuToggle" aria-label="Open menu" aria-expanded="false" aria-controls="mobilePanel">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <nav class="mobile-panel" id="mobilePanel" aria-label="Mobile navigation">
+    <a href="#home">Home</a>
+    <a href="#about">About us</a>
+    <a href="#services">Services</a>
+    <a href="#portfolio">Portfolio</a>
+    <a href="#testimonials">Testimonials</a>
+    <a href="#contact">Contact</a>
+  </nav>
+
+  <main>
+    <section class="hero" id="home" aria-label="Catalyst corporate events">
+      <div class="hero-image" role="img" aria-label="Elegant empty gala dinner room with chandeliers and dressed tables"></div>
+      <div class="hero-inner">
+        <div class="hero-copy">
+          <h1>Exceptional<br>Corporate Events</h1>
+          <div class="hero-rule"></div>
+          <p class="hero-sub">Galas. Golf days. Awards dinners. Networking experiences that elevate your brand.</p>
+          <a class="btn btn-gold" href="#contact">Plan your next event</a>
+          <div class="hero-note" aria-label="Event specialisms">
+            <span>Corporate galas</span>
+            <span>Premium golf days</span>
+            <span>End-to-end delivery</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="about" id="about">
+      <div class="container about-grid">
+        <div class="about-copy">
+          <p class="eyebrow">About us</p>
+          <h2 class="section-title">Strategic Events.<br>Meaningful Impact.</h2>
+          <p>
+            Catalyst partners with organisations to create polished corporate events that inspire, connect and deliver real value. From executive gala dinners to large-scale golf days, every detail is managed with precision, creativity and complete professionalism.
+          </p>
+          <a class="btn btn-dark" href="#services">Discover our approach</a>
+        </div>
+        <div class="about-image" role="img" aria-label="Empty luxury gala venue with tables, flowers and chandeliers"></div>
+      </div>
+    </section>
+
+    <section class="services" id="services">
+      <div class="container">
+        <div class="services-head">
+          <p class="eyebrow">Our services</p>
+          <h2>Corporate Events, Expertly Delivered</h2>
+        </div>
+
+        <div class="service-grid">
+          <article class="service-card">
+            <svg class="service-icon" viewBox="0 0 48 48" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7">
+              <path d="M11 10h8l3 9-7 16H8l3-25Z"/><path d="M29 10h8l3 25h-7l-7-16 3-9Z"/><path d="M15 35v8M33 35v8M10 43h10M28 43h10"/>
+            </svg>
+            <h3>Corporate Galas</h3>
+            <p>Black-tie dinners, charity galas and standout evenings designed to impress and inspire.</p>
+          </article>
+
+          <article class="service-card">
+            <svg class="service-icon" viewBox="0 0 48 48" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7">
+              <path d="M15 4v31"/><path d="M15 6l18 6-18 6"/><ellipse cx="18" cy="38" rx="13" ry="5"/><circle cx="29" cy="37" r="1.6"/>
+            </svg>
+            <h3>Golf Days</h3>
+            <p>Premium golf experiences combining hospitality, networking, competition and relationship-building.</p>
+          </article>
+
+          <article class="service-card">
+            <svg class="service-icon" viewBox="0 0 48 48" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7">
+              <path d="M15 6h18v8c0 9-4 15-9 15s-9-6-9-15V6Z"/><path d="M14 10H7c0 8 3 12 9 12M34 10h7c0 8-3 12-9 12M24 29v8M17 42h14M19 37h10"/>
+            </svg>
+            <h3>Awards Dinners</h3>
+            <p>Elegant recognition events with seamless production, staging, entertainment and guest experience.</p>
+          </article>
+
+          <article class="service-card">
+            <svg class="service-icon" viewBox="0 0 48 48" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7">
+              <circle cx="24" cy="11" r="5"/><circle cx="10" cy="25" r="4"/><circle cx="38" cy="25" r="4"/><path d="M15 36c0-6 4-10 9-10s9 4 9 10M2 39c0-5 3-9 8-9 3 0 5 1 6 3M46 39c0-5-3-9-8-9-3 0-5 1-6 3"/>
+            </svg>
+            <h3>Networking Events</h3>
+            <p>Purposeful receptions and forums that make it easier for senior teams, clients and partners to connect.</p>
+          </article>
+
+          <article class="service-card">
+            <svg class="service-icon" viewBox="0 0 48 48" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7">
+              <rect x="11" y="6" width="26" height="36" rx="1"/><path d="M18 6V3h12v3M17 16l3 3 5-6M17 27l3 3 5-6M28 16h5M28 27h5M17 36h16"/>
+            </svg>
+            <h3>Full Event Planning</h3>
+            <p>End-to-end event management tailored around your objectives, stakeholders, budget and brand.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="portfolio" id="portfolio">
+      <div class="container">
+        <div class="portfolio-head">
+          <p class="eyebrow">Recent work</p>
+          <h2>Events That Deliver Results</h2>
+        </div>
+
+        <div class="gallery" aria-label="Catalyst event portfolio">
+          <button class="gallery-item" data-label="Gala Dinner" data-caption="Corporate gala dinner setting" aria-label="Open gala dinner image">
+            <img loading="lazy" src="https://images.unsplash.com/photo-1712314947761-a8d718bd8c32?auto=format&fit=crop&fm=jpg&q=78&w=1100" alt="Empty luxury gala dinner room with ornate chandeliers and dining tables">
+          </button>
+          <button class="gallery-item" data-label="Golf Day" data-caption="Premium corporate golf day" aria-label="Open golf day image">
+            <img loading="lazy" src="https://images.unsplash.com/photo-1535131749006-b7f58c99034b?auto=format&fit=crop&q=78&w=1100" alt="Green golf course with fairway, trees and bunkers">
+          </button>
+          <button class="gallery-item" data-label="Awards Dinner" data-caption="Awards and recognition event" aria-label="Open awards dinner image">
+            <img loading="lazy" src="https://images.unsplash.com/photo-1724855946369-9b4612c40fc2?auto=format&fit=crop&fm=jpg&q=78&w=1100" alt="Empty formal ballroom with white tables and dramatic event lighting">
+          </button>
+          <button class="gallery-item" data-label="Golf Hospitality" data-caption="Golf-day hospitality setting" aria-label="Open golf hospitality image">
+            <img loading="lazy" src="https://images.unsplash.com/photo-1742498626081-a64f9677f468?auto=format&fit=crop&fm=jpg&q=78&w=1100" alt="Quiet golf course with sweeping green fairways and bunkers">
+          </button>
+          <button class="gallery-item" data-label="Black-tie Gala" data-caption="Black-tie gala dinner room" aria-label="Open black tie gala image">
+            <img loading="lazy" src="https://images.unsplash.com/photo-1780593116478-c46838f86523?auto=format&fit=crop&fm=jpg&q=78&w=1100" alt="Empty grand gala dining room with crystal chandeliers and candlelit tables">
+          </button>
+        </div>
+
+        <div class="portfolio-actions">
+          <a class="btn btn-outline" href="#contact">Discuss your event</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="impact-strip" aria-label="Catalyst event benefits">
+      <div class="container impact-grid">
+        <div class="impact-stat"><strong>One Team</strong><span>From concept to delivery</span></div>
+        <div class="impact-stat"><strong>One Vision</strong><span>Built around your objectives</span></div>
+        <div class="impact-stat"><strong>Every Detail</strong><span>Managed with precision</span></div>
+      </div>
+    </section>
+
+    <section class="testimonials" id="testimonials">
+      <div class="container">
+        <div class="testimonial-shell">
+          <div class="quote-mark" aria-hidden="true">“</div>
+
+          <article class="testimonial active">
+            <blockquote>“Catalyst delivered a flawless experience from start to finish. The gala felt premium, effortless and completely aligned to our brand.”</blockquote>
+            <cite>Corporate Gala Client</cite>
+          </article>
+          <article class="testimonial">
+            <blockquote>“The golf day was exceptionally well organised. Every guest touchpoint felt considered and the day gave us exactly the relationship-building opportunity we wanted.”</blockquote>
+            <cite>Corporate Golf Day Client</cite>
+          </article>
+          <article class="testimonial">
+            <blockquote>“A calm, professional team with a very high standard of execution. Catalyst made a complex event feel simple.”</blockquote>
+            <cite>Event Partner</cite>
+          </article>
+
+          <div class="slider-controls" aria-label="Testimonial controls">
+            <button class="slider-btn" id="prevTestimonial" aria-label="Previous testimonial">←</button>
+            <div class="slider-dots" id="sliderDots" aria-label="Choose testimonial"></div>
+            <button class="slider-btn" id="nextTestimonial" aria-label="Next testimonial">→</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="contact" id="contact">
+      <div class="container contact-grid">
+        <div class="contact-copy">
+          <p class="eyebrow">Enquire now</p>
+          <h2 class="section-title">Let’s Create<br>Your Next Event.</h2>
+          <p>
+            Tell us what you are planning and Catalyst will shape the right event around your audience, objectives and desired experience.
+          </p>
+          <div class="contact-bullets">
+            <span>Corporate galas and awards dinners</span>
+            <span>Golf days and relationship events</span>
+            <span>Venue, production, entertainment and guest management</span>
+          </div>
+        </div>
+
+        <form class="form-card" id="enquiryForm" novalidate>
+          <div class="form-grid">
+            <div class="field">
+              <label for="name">Your name *</label>
+              <input id="name" name="name" type="text" autocomplete="name" required>
+            </div>
+            <div class="field">
+              <label for="company">Company *</label>
+              <input id="company" name="company" type="text" autocomplete="organization" required>
+            </div>
+            <div class="field">
+              <label for="email">Email *</label>
+              <input id="email" name="email" type="email" autocomplete="email" required>
+            </div>
+            <div class="field">
+              <label for="eventType">Event type *</label>
+              <select id="eventType" name="eventType" required>
+                <option value="">Select an event</option>
+                <option>Corporate Gala</option>
+                <option>Golf Day</option>
+                <option>Awards Dinner</option>
+                <option>Networking Event</option>
+                <option>Other Corporate Event</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="eventDate">Preferred date</label>
+              <input id="eventDate" name="eventDate" type="date">
+            </div>
+            <div class="field">
+              <label for="guests">Approx. guests</label>
+              <input id="guests" name="guests" type="number" min="1" inputmode="numeric" placeholder="e.g. 250">
+            </div>
+            <div class="field full">
+              <label for="message">Tell us about your event *</label>
+              <textarea id="message" name="message" required placeholder="Venue ideas, objectives, audience, budget range or anything else we should know..."></textarea>
+            </div>
+          </div>
+
+          <div class="form-actions">
+            <button class="btn btn-gold" type="submit">Send your brief</button>
+            <span class="form-note">This opens a pre-filled email in your email app.</span>
+          </div>
+          <div class="success-message" id="successMessage" role="status" aria-live="polite">Your email draft is ready to send.</div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="footer-brand">CATALYST</div>
+          <p>Exceptional business events built around stronger relationships, memorable experiences and measurable impact.</p>
+        </div>
+
+        <div>
+          <h4>Quick links</h4>
+          <div class="footer-links">
+            <a href="#home">Home</a>
+            <a href="#about">About us</a>
+            <a href="#services">Services</a>
+            <a href="#portfolio">Portfolio</a>
+            <a href="#contact">Contact</a>
+          </div>
+        </div>
+
+        <div>
+          <h4>Contact</h4>
+          <div class="footer-contact">
+            <a href="mailto:james@catalystevents.uk">james@catalystevents.uk</a>
+            <span class="gold">Corporate events across the UK</span>
+          </div>
+        </div>
+
+        <div>
+          <h4>Enquire now</h4>
+          <p>Planning a gala, golf day or senior networking event?</p>
+          <a class="btn btn-gold" href="#contact">Get in touch</a>
+        </div>
+      </div>
+
+      <div class="copyright">© <span id="year"></span> Catalyst Events. All rights reserved.</div>
+    </div>
+  </footer>
+
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Portfolio image viewer">
+    <div class="lightbox-inner">
+      <button class="lightbox-close" id="lightboxClose" aria-label="Close image">×</button>
+      <img id="lightboxImage" alt="">
+      <div class="lightbox-caption" id="lightboxCaption"></div>
+    </div>
+  </div>
+
+  <script>
+    // ==============================
+    // Simple configuration
+    // ==============================
+    const ENQUIRY_EMAIL = "james@catalystevents.uk";
+
+    // Footer year
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    // Mobile navigation
+    const menuToggle = document.getElementById("menuToggle");
+    const mobilePanel = document.getElementById("mobilePanel");
+
+    function closeMenu() {
+      menuToggle.classList.remove("open");
+      mobilePanel.classList.remove("open");
+      menuToggle.setAttribute("aria-expanded", "false");
+      menuToggle.setAttribute("aria-label", "Open menu");
+    }
+
+    menuToggle.addEventListener("click", () => {
+      const opening = !mobilePanel.classList.contains("open");
+      menuToggle.classList.toggle("open", opening);
+      mobilePanel.classList.toggle("open", opening);
+      menuToggle.setAttribute("aria-expanded", String(opening));
+      menuToggle.setAttribute("aria-label", opening ? "Close menu" : "Open menu");
+    });
+
+    mobilePanel.querySelectorAll("a").forEach(link => link.addEventListener("click", closeMenu));
+
+    // Keep desktop nav active state synced with scroll position
+    const sections = [...document.querySelectorAll("main section[id]")];
+    const navLinks = [...document.querySelectorAll(".desktop-nav a")];
+
+    const observer = new IntersectionObserver((entries) => {
+      const visible = entries
+        .filter(entry => entry.isIntersecting)
+        .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
+
+      if (!visible) return;
+      navLinks.forEach(link => {
+        link.classList.toggle("active", link.getAttribute("href") === `#${visible.target.id}`);
+      });
+    }, { rootMargin: "-25% 0px -55% 0px", threshold: [0.01, 0.15, 0.4] });
+
+    sections.forEach(section => observer.observe(section));
+
+    // Portfolio lightbox
+    const lightbox = document.getElementById("lightbox");
+    const lightboxImage = document.getElementById("lightboxImage");
+    const lightboxCaption = document.getElementById("lightboxCaption");
+    const lightboxClose = document.getElementById("lightboxClose");
+
+    function closeLightbox() {
+      lightbox.classList.remove("open");
+      document.body.style.overflow = "";
+    }
+
+    document.querySelectorAll(".gallery-item").forEach(item => {
+      item.addEventListener("click", () => {
+        const image = item.querySelector("img");
+        lightboxImage.src = image.currentSrc || image.src;
+        lightboxImage.alt = image.alt;
+        lightboxCaption.textContent = item.dataset.caption || "Catalyst event";
+        lightbox.classList.add("open");
+        document.body.style.overflow = "hidden";
+        lightboxClose.focus();
+      });
+    });
+
+    lightboxClose.addEventListener("click", closeLightbox);
+    lightbox.addEventListener("click", (event) => {
+      if (event.target === lightbox) closeLightbox();
+    });
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape") {
+        closeLightbox();
+        closeMenu();
+      }
+    });
+
+    // Testimonial slider
+    const testimonials = [...document.querySelectorAll(".testimonial")];
+    const dotsWrap = document.getElementById("sliderDots");
+    let testimonialIndex = 0;
+    let testimonialTimer;
+
+    testimonials.forEach((_, index) => {
+      const dot = document.createElement("button");
+      dot.className = "dot" + (index === 0 ? " active" : "");
+      dot.type = "button";
+      dot.setAttribute("aria-label", `Show testimonial ${index + 1}`);
+      dot.addEventListener("click", () => showTestimonial(index, true));
+      dotsWrap.appendChild(dot);
+    });
+
+    function showTestimonial(index, resetTimer = false) {
+      testimonialIndex = (index + testimonials.length) % testimonials.length;
+      testimonials.forEach((item, i) => item.classList.toggle("active", i === testimonialIndex));
+      [...dotsWrap.children].forEach((dot, i) => dot.classList.toggle("active", i === testimonialIndex));
+      if (resetTimer) restartTestimonialTimer();
+    }
+
+    document.getElementById("prevTestimonial").addEventListener("click", () => showTestimonial(testimonialIndex - 1, true));
+    document.getElementById("nextTestimonial").addEventListener("click", () => showTestimonial(testimonialIndex + 1, true));
+
+    function restartTestimonialTimer() {
+      clearInterval(testimonialTimer);
+      testimonialTimer = setInterval(() => showTestimonial(testimonialIndex + 1), 6500);
+    }
+    restartTestimonialTimer();
+
+    // Enquiry form: validates and opens a prepared email draft.
+    // For a form that sends without opening the visitor's email client,
+    // connect this form to Formspree, Resend, HubSpot or a Vercel serverless function.
+    const enquiryForm = document.getElementById("enquiryForm");
+    const successMessage = document.getElementById("successMessage");
+
+    enquiryForm.addEventListener("submit", (event) => {
+      event.preventDefault();
+
+      if (!enquiryForm.checkValidity()) {
+        enquiryForm.reportValidity();
+        return;
+      }
+
+      const data = new FormData(enquiryForm);
+      const subject = `Catalyst event enquiry – ${data.get("company")} – ${data.get("eventType")}`;
+      const body = [
+        "Hi Catalyst,",
+        "",
+        "I would like to discuss an event.",
+        "",
+        `Name: ${data.get("name")}`,
+        `Company: ${data.get("company")}`,
+        `Email: ${data.get("email")}`,
+        `Event type: ${data.get("eventType")}`,
+        `Preferred date: ${data.get("eventDate") || "Not specified"}`,
+        `Approx. guests: ${data.get("guests") || "Not specified"}`,
+        "",
+        "Event brief:",
+        data.get("message"),
+        "",
+        "Best regards,",
+        data.get("name")
+      ].join("\n");
+
+      successMessage.classList.add("show");
+      window.location.href = `mailto:${ENQUIRY_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    });
+  </script>
+</body>
+</html>
